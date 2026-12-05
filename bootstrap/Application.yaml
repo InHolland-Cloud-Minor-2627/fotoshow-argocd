@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fotoshow-test
+  namespace: sfe-por-argocd
+spec:
+  destination:
+    namespace: sfe-por-test
+    server: 'https://kubernetes.default.svc'
+  project: paas-sfe-por
+  source:
+    path: overlays/test
+    repoURL: 'https://github.com/InHolland-Cloud-Minor-2627/fotoshow-deploy.git'
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
